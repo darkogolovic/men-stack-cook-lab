@@ -1,0 +1,10 @@
+<nav >
+  <% if (user) { %>
+    <span>Logged in as <strong><%= user.username %></strong></span> | 
+    <a href="/users/<%= user._id %>/foods">My Pantry</a> | 
+    <a href="/auth/sign-out">Logout</a>
+  <% } else { %>
+    <a href="/auth/login">Login</a> | 
+    <a href="/auth/register">Register</a>
+  <% } %>
+</nav>

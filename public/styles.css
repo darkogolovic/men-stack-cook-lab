@@ -1,0 +1,76 @@
+/* Body i font */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  margin: 0;
+  padding: 0 20px;
+  color: #333;
+}
+
+/* Navigacija */
+nav {
+  padding: 10px 0;
+  border-bottom: 2px solid #ccc;
+  margin-bottom: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #0077cc;
+  margin-right: 15px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Liste hrane i recepata */
+ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+/* Forme */
+form {
+  margin-top: 15px;
+  margin-bottom: 20px;
+}
+
+input[type="text"] {
+  padding: 6px 8px;
+  margin-right: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+button {
+  padding: 6px 12px;
+  border: none;
+  background-color: #0077cc;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #005fa3;
+}
+
+/* Naslovi */
+h1, h2, h3 {
+  color: #444;
+  margin-top: 20px;
+}
+
+/* Pojedinačni recept i ingredients */
+ul ul {
+  margin-left: 20px;
+  border-left: 2px dashed #ccc;
+  padding-left: 10px;
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles.css">
+
+    <title><%= user.username%> recipes</title>
+</head>
+<body>
+    <%- include('../partials/nav.ejs') %>
+    <h1>My Pantry</h1>
+
+<ul>
+  <% if (pantry.length) { %>
+    <% pantry.forEach(food => { %>
+      <li>
+        <a href="/users/<%=user._id%>/foods/<%=food._id%>"><%= food.name %></a>
+        <form action="/users/<%= user._id %>/foods/<%= food._id %>?_method=DELETE" method="POST"">
+          <button type="submit">Delete</button>
+        </form>
+      </li>
+    <% }) %>
+  <% } else { %>
+    <li>No food items yet.</li>
+  <% } %>
+</ul>
+
+<hr />
+
+<h3>Add new food:</h3>
+<form action="/users/<%= user._id %>/foods" method="POST">
+  <input type="text" name="name" placeholder="Food name" required />
+  <button type="submit">Add Food</button>
+</form>
+
+
+
+</body>
+</html>

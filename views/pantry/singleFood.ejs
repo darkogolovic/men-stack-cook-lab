@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles.css">
+
+    <title><%=food.name%></title>
+</head>
+<body>
+    <%- include('../partials/nav.ejs') %>
+   <h1><%= food.name %></h1>
+
+<h2>Recipes:</h2>
+
+<% if (food.recipes && food.recipes.length) { %>
+  <% food.recipes.forEach(recipe => { %>
+    <div style="border:1px solid #ccc; padding:10px; margin-bottom:15px;">
+      <h3><%= recipe.name %></h3>
+      <p><%= recipe.description %></p>
+
+      <h4>Ingredients:</h4>
+      <ul>
+        <% if (recipe.ingredients && recipe.ingredients.length) { %>
+          <% recipe.ingredients.forEach(ing => { %>
+            <li><%= ing %></li>
+          <% }) %>
+        <% } else { %>
+          <li>No ingredients yet.</li>
+        <% } %>
+      </ul>
+
+      <form
+        action="/users/<%=user._id%>/foods/<%= food._id %>/recipes/<%=recipe._id%>/ingredients"
+        method="POST"
+      >
+        <input type="text" name="ingredient" placeholder="Add ingredient" required />
+        <button type="submit">Add Ingredient</button>
+      </form>
+    </div>
+  <% }) %>
+<% } else { %>
+  <p>No recipes yet.</p>
+<% } %>
+
+<hr />
+
+<h2>Add a new recipe:</h2>
+<form action="/users/<%=user._id%>/foods/<%= food._id %>/recipes" method="POST">
+  <input type="text" name="name" placeholder="Recipe name" required />
+  <input type="text" name="description" placeholder="Description" />
+  <button type="submit">Add Recipe</button>
+</form>
+</body>
+</html>
